@@ -45,4 +45,10 @@ public class CouponCalculatorTest {
     public void stack_belowThreshold_keepAmount() {
         assertEquals(90.0, calc.stack(90.0, new double[]{100.0}, new double[]{20.0}), 0.001);
     }
+
+    @Test
+    public void stack_emptyCoupons_keepAmount() {
+        // 评审意见第 2 点补充：没有任何券时按原价返回，不抛异常
+        assertEquals(120.0, calc.stack(120.0, new double[0], new double[0]), 0.001);
+    }
 }
